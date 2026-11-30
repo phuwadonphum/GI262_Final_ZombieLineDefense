@@ -49,6 +49,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void RepairDefense(int amount)
+    {
+        if (isGameOver) return;
+
+        defenseScore += amount;
+        if (defenseScore > 20)
+        {
+            defenseScore = 20;
+        }
+    }
+
     void OnGUI()
     {
         GUI.Box(new Rect(80, 15, 260, 135), "ZOMBIE LINE DEFENSE");
@@ -75,16 +86,15 @@ public class GameManager : MonoBehaviour
         {
             GUI.Box(new Rect(Screen.width / 2 - 150, Screen.height / 2 - 60, 300, 120), "GAME RESULT");
             string resultText = isWin ? "VICTORY! YOU DEFENDED THE CITY!" : "DEFEAT! WALL BREACHED!";
-            GUI.Label(new Rect(Screen.width / 2 - 110, Screen.height / 2 - 20, 250, 30), resultText);
+            GUI.Label(new Rect(Screen.width / 2 - 110, Screen.height / 2 - 20, 260, 30), resultText);
             GUI.Label(new Rect(Screen.width / 2 - 95, Screen.height / 2 + 15, 220, 30), "Press 'R' to Restart");
         }
-        
+
         if (PlayerController.FindFirstObjectByType<PlayerController>() != null)
         {
             int hp = PlayerController.FindFirstObjectByType<PlayerController>().currentHealth;
             GUI.Label(new Rect(90, 120, 240, 20), "Player HP: " + hp + " / 50");
         }
-
     }
 }
 

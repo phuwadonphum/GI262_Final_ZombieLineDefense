@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public int currentHealth;
     public GameObject bulletPrefab;
     public Transform firePoint;
+    public Animator anim;
 
     void Start()
     {
@@ -22,6 +23,12 @@ public class PlayerController : MonoBehaviour
         float moveZ = Input.GetAxis("Vertical");
         Vector3 move = Vector3.right * moveX + Vector3.forward * moveZ;
         controller.Move(move * speed * Time.deltaTime);
+
+        if (anim != null)
+        {
+            bool moving = (moveX != 0f || moveZ != 0f);
+            anim.SetBool("isMoving", moving);
+        }
 
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
@@ -51,7 +58,17 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    public void Heal(int amount)
+    {
+        currentHealth += amount;
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+    }
 }
+
 
 
 
